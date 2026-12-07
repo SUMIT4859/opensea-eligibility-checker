@@ -85,15 +85,24 @@ export default function Home() {
         `opensea.io wants you to sign in with your Ethereum account:\n${addr}\n\n` +
         `${SIWE_STATEMENT}\n\nURI: https://opensea.io\nVersion: 1\nChain ID: ${chainId}\n` +
         `Nonce: ${nonce}\nIssued At: ${issuedAt}`;
+      // Hex-encode the message: some wallets reject a plain-text
+      // personal_sign, hex works in MetaMask, Rabby and most others.
+      const hexMessage =
+        "0x" +
+        Array.from(new TextEncoder().encode(message))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
       const signature: string = await eth.request({
-        method: "personal_sign", params: [message, addr],
+        method: "personal_sign", params: [hexMessage, addr],
       });
       const signed: Result = await postJson("/api/check-signed", {
         link, address: addr, chainId, nonce, issuedAt, signature,
       });
       setResult(signed);
     } catch (e: any) {
-      setError(e?.code === 4001 ? "Signature rejected in wallet" : e.message || "Sign-in failed");
+      setError(e?.code === 4001
+        ? "Signature was rejected or closed in your wallet. Tap Connect Wallet & Sign again and approve the sign message. It is free, no gas, no transaction."
+        : e.message || "Sign-in failed");
     } finally { setLoading(""); }
   }
 
@@ -126,7 +135,10 @@ export default function Home() {
         Checker only. This site will never ask for your private key or seed
         phrase, and it cannot mint. Allowlist stages need a wallet signature
         because OpenSea only shows eligibility to the wallet owner — signing
-        is free, no transaction and no gas.
+        is free, no transaction and no gas. Your wallet popup will say
+        "opensea.io wants you to sign in" — that is expected, it is the
+        OpenSea sign-in message. Read it before approving: it should only
+        be a sign-in message, never a transaction or approval.
       </p>
 
       {error && <div className="error">{error}</div>}
