@@ -1,0 +1,46 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #0b0e14; color: #e8ecf3;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+main { max-width: 640px; margin: 0 auto; padding: 28px 16px 40px; }
+h1 { font-size: 26px; margin: 0 0 6px; }
+.sub { color: #9aa6ba; margin: 0 0 22px; line-height: 1.45; }
+label { display: block; font-size: 13px; color: #9aa6ba; margin: 16px 0 6px; }
+input {
+  width: 100%; padding: 13px 14px; border-radius: 10px; font-size: 15px;
+  border: 1px solid #26304a; background: #121826; color: #e8ecf3; outline: none;
+}
+input:focus { border-color: #4f7cff; }
+button {
+  width: 100%; padding: 14px; margin-top: 18px; border: 0; border-radius: 10px;
+  font-size: 16px; font-weight: 700; cursor: pointer;
+  background: #2f6bff; color: #fff;
+}
+button.secondary { background: #1a2338; color: #cfe0ff; border: 1px solid #2c3a5e; }
+button:disabled { opacity: .55; cursor: wait; }
+.safety { color: #8fa3c4; font-size: 13px; margin-top: 12px; line-height: 1.45; }
+.error {
+  margin-top: 18px; padding: 13px 14px; border-radius: 10px;
+  background: #33161c; border: 1px solid #6e2434; color: #ffb9c4;
+}
+.collection { display: flex; gap: 14px; align-items: center; margin: 26px 0 6px; }
+.collection img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: #1a2338; }
+.collection h2 { margin: 0; font-size: 20px; }
+.meta { color: #9aa6ba; font-size: 13px; margin-top: 3px; word-break: break-all; }
+.card {
+  margin-top: 14px; padding: 16px; border-radius: 14px;
+  background: #121826; border: 1px solid #26304a;
+}
+.card .top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.card h3 { margin: 0; font-size: 17px; }
+.badge { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+.live { background: #123d26; color: #5eeaa0; }
+.upcoming { background: #2b2a12; color: #f2d060; }
+.ended { background: #2a2f3d; color: #9aa6ba; }
+.verdict { font-size: 20px; font-weight: 800; margin: 12px 0 2px; }
+.yes { color: #5eeaa0; } .no { color: #ff8296; } .unknown { color: #f2d060; }
+.rows { color: #c4cede; font-size: 14px; line-height: 1.7; margin-top: 8px; }
+.rows b { color: #e8ecf3; }
+footer { text-align: center; color: #9aa6ba; margin-top: 36px; font-size: 14px; }
+footer a { color: #7ea6ff; text-decoration: none; font-weight: 700; }
